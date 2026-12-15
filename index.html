@@ -454,7 +454,7 @@ body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
   .glow,.fx{display:none}
   .tcur{animation:none}
 }
-</style>
+.langs{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.lang{display:inline-flex;align-items:center;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px;transition:border-color .25s ease}.lang:hover,.lang:focus-visible,.lang.open{border-color:var(--accent)}.lang .lang-level{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;color:var(--accent);font-weight:700;transition:max-width .3s ease,opacity .3s ease,margin .3s ease}.lang:hover .lang-level,.lang:focus-visible .lang-level,.lang.open .lang-level{max-width:150px;opacity:1;margin-left:8px}.lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -589,7 +589,7 @@ body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
           <li><span>Objetivo</span><span>Estágio ou Desenvolvedor Júnior</span></li>
           <li><span>Foco atual</span><span>Python, Lógica &amp; Estudos com IA</span></li>
           <li><span>Formação</span><span>Engenharia de Software (3º semestre)</span></li>
-          <li><span>Idiomas</span><span>Português (Nativo), Inglês (Intermediário)</span></li>
+          <li><span>Idiomas</span><span class="langs"><button type="button" class="lang" onclick="this.classList.toggle('open')" aria-label="Português: nível nativo"><span class="lang-name">Português</span><span class="lang-level">Nativo</span></button><button type="button" class="lang" onclick="this.classList.toggle('open')" aria-label="Inglês: nível intermediário"><span class="lang-name">Inglês</span><span class="lang-level">Intermediário</span></button></span></li>
         </ul>
       </div>
     </section>
