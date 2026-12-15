@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luiz Brito — Estudante de Engenharia de Software e Editor de vídeo</title>
-<meta name="description" content="Portfólio de Luiz Brito, estudante de Engenharia de Software e editor de vídeo. Projetos de desenvolvimento web, terminal interativo e vitrine de edição.">
-<meta property="og:title" content="Luiz Brito — Engenharia de Software &amp; Edição de Vídeo">
-<meta property="og:description" content="Portfólio pessoal com modos interativos para Engenharia de Software e Edição de Vídeo.">
+<title>Luiz Brito — Engenharia de Software</title>
+<meta name="description" content="Portfólio de Luiz Brito, estudante de Engenharia de Software.">
+<meta property="og:title" content="Luiz Brito — Engenharia de Software">
+<meta property="og:description" content="Portfólio de Luiz Brito, estudante de Engenharia de Software.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312111f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%238c9bff' font-family='sans-serif' font-weight='800' font-size='28'%3ELB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -509,10 +509,7 @@ body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
 <div class="wrap">
   <nav>
     <a class="logo" href="#" data-s="top">Luiz Brito</a>
-    <div class="tg" role="group" aria-label="Escolher perfil">
-      <button type="button" data-m="dev" aria-pressed="true">Eng. de Software</button>
-      <button type="button" data-m="edit" aria-pressed="false">Editor de vídeo</button>
-    </div>
+     
     <div class="menu">
       <a href="#" data-s="sobre">Sobre</a>
       <a href="#" data-s="trajetoria">Trajetória</a>
@@ -732,140 +729,7 @@ body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
     </section>
   </main>
 
-  <main data-view="edit" hidden>
-    <header class="hero" data-s-id="top">
-      <div class="in">
-        <div class="id">
-          <div class="photo has-img" title="Clique para trocar a foto no modo editor"><img data-sync-photo alt="Foto de perfil de Luiz Brito" src=""><span>Sua foto aqui</span></div>
-          <div><b>Luiz Brito</b><small>Editor de vídeo</small><span class="badge"><i></i>Aceitando projetos</span></div>
-        </div>
-        <h1>Editor de vídeo<br><span>que dá ritmo à sua história.</span></h1>
-        <p class="lead">Edito vídeos para redes sociais, YouTube e marcas, com corte preciso, boa trilha e acabamento cuidadoso.</p>
-        <div class="cta">
-          <a class="btn main" href="#" data-s="projetos">Ver trabalhos</a>
-          <a class="btn" href="#" data-s="contato">Pedir orçamento</a>
-        </div>
-      </div>
-      <div class="panel in d2" aria-label="Linha do tempo de edição de vídeo">
-        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>linha do tempo</span></div>
-        <div class="tl">
-          <div class="tr v2"><label>V2</label><i style="left:12%;width:18%"></i><i style="left:36%;width:12%"></i><i style="left:64%;width:22%"></i></div>
-          <div class="tr"><label>V1</label><i style="left:0;width:30%"></i><i style="left:31%;width:27%"></i><i style="left:59%;width:41%"></i></div>
-          <div class="tr a"><label>A1</label><i style="left:0;width:100%"></i></div>
-          <div class="ph"></div>
-          <div class="tc">00:00:14:08</div>
-        </div>
-      </div>
-    </header>
-
-    <section data-s-id="sobre">
-      <h2>Sobre mim</h2>
-      <div class="about">
-        <div>
-          <p>Sou editor de vídeo e acredito que um bom corte é aquele que o público nem percebe. Cuido de roteiro de edição, ritmo, cor e áudio para o vídeo prender a atenção do começo ao fim.</p>
-          <p>Trabalho com criadores de conteúdo, empresas e eventos, sempre cumprindo prazos combinados.</p>
-        </div>
-        <ul class="facts">
-          <li><span>Experiência</span><span>X anos</span></li>
-          <li><span>Especialidade</span><span>Vídeos curtos e YouTube</span></li>
-          <li><span>Entrega média</span><span>2 a 5 dias</span></li>
-          <li><span>Atendimento</span><span>Remoto</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section data-s-id="trajetoria">
-      <h2>Experiência</h2>
-      <ol class="tm" id="edit-tm">
-        <li>
-          <time>Ano — atualmente</time>
-          <h3>Editor de vídeo freelancer</h3>
-          <p>Tipo de cliente e de vídeo que você edita.</p>
-          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
-        </li>
-        <li>
-          <time>Ano</time>
-          <h3>Curso de edição</h3>
-          <p>Onde estudou e quais ferramentas aprendeu.</p>
-          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
-        </li>
-        <li>
-          <time>Ano</time>
-          <h3>Primeiros vídeos</h3>
-          <p>Como você começou a editar e para quem.</p>
-          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
-        </li>
-      </ol>
-      <button type="button" class="ed-add" data-add="edit-tm" data-editor-ui>+ Adicionar etapa na experiência</button>
-    </section>
-
-    <section data-s-id="projetos">
-      <h2>Vitrine de vídeos</h2>
-      <div class="vgrid" id="edit-vgrid">
-        <a class="vcard" href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">
-          <div class="thumb"><span class="fmt">Reels</span></div>
-          <div class="vbody">
-            <h3>Nome do vídeo 1</h3>
-            <p>Explique o formato, o que você fez na edição e o resultado do vídeo.</p>
-            <div class="tags"><span>Corte dinâmico</span><span>Legendas</span></div>
-            <div class="ed-ctrl" data-editor-ui>
-              <button type="button" class="ed-mini" data-edit-tags>Tags</button>
-              <button type="button" class="ed-mini" data-edit-vcard-link>Link</button>
-              <button type="button" class="ed-mini del" data-remove=".vcard">Remover</button>
-            </div>
-          </div>
-        </a>
-        <a class="vcard" href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">
-          <div class="thumb"><span class="fmt">YouTube</span></div>
-          <div class="vbody">
-            <h3>Nome do vídeo 2</h3>
-            <p>Conte o desafio: ritmo, identidade visual da marca ou prazo apertado.</p>
-            <div class="tags"><span>Cor</span><span>Motion</span><span>Áudio</span></div>
-            <div class="ed-ctrl" data-editor-ui>
-              <button type="button" class="ed-mini" data-edit-tags>Tags</button>
-              <button type="button" class="ed-mini" data-edit-vcard-link>Link</button>
-              <button type="button" class="ed-mini del" data-remove=".vcard">Remover</button>
-            </div>
-          </div>
-        </a>
-        <a class="vcard" href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">
-          <div class="thumb"><span class="fmt">Documentário</span></div>
-          <div class="vbody">
-            <h3>Nome do vídeo 3</h3>
-            <p>Descreva o cliente, a duração e o que torna esse vídeo especial.</p>
-            <div class="tags"><span>Entrevistas</span><span>Cor</span></div>
-            <div class="ed-ctrl" data-editor-ui>
-              <button type="button" class="ed-mini" data-edit-tags>Tags</button>
-              <button type="button" class="ed-mini" data-edit-vcard-link>Link</button>
-              <button type="button" class="ed-mini del" data-remove=".vcard">Remover</button>
-            </div>
-          </div>
-        </a>
-      </div>
-      <button type="button" class="ed-add" data-add="edit-vgrid" data-editor-ui>+ Adicionar vídeo na vitrine</button>
-    </section>
-
-    <section data-s-id="skills">
-      <h2>Ferramentas</h2>
-      <div class="skills">
-        <div>
-          <h3>Edição</h3>
-          <ul><li>Premiere Pro</li><li>DaVinci Resolve</li><li>CapCut</li></ul>
-          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
-        </div>
-        <div>
-          <h3>Efeitos e motion</h3>
-          <ul><li>After Effects</li><li>Legendas animadas</li><li>Transições</li></ul>
-          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
-        </div>
-        <div>
-          <h3>Cor e áudio</h3>
-          <ul><li>Correção de cor</li><li>Limpeza e mixagem de áudio</li><li>Trilhas e efeitos sonoros</li></ul>
-          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
-        </div>
-      </div>
-    </section>
-  </main>
+   
 
   <section class="contact" data-s-id="contato">
     <h2>Vamos trabalhar juntos?</h2>
