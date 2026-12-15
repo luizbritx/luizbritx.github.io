@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-mode="dev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luiz Brito — Estudante de Engenharia de Software e Editor de vídeo</title>
+<meta name="description" content="Portfólio de Luiz Brito, estudante de Engenharia de Software e editor de vídeo. Projetos de desenvolvimento web, terminal interativo e vitrine de edição.">
+<meta property="og:title" content="Luiz Brito — Engenharia de Software &amp; Edição de Vídeo">
+<meta property="og:description" content="Portfólio pessoal com modos interativos para Engenharia de Software e Edição de Vídeo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312111f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%238c9bff' font-family='sans-serif' font-weight='800' font-size='28'%3ELB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@property --accent{syntax:"<color>";inherits:true;initial-value:#8c9bff}
+@property --warm{syntax:"<color>";inherits:true;initial-value:#ffbe7d}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{
+  --bg:#12111f; --surface:#1b1930; --line:#2d2a4a; --text:#ecebf7; --muted:#a29fc0; --accent:#8c9bff; --warm:#ffbe7d;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+  transition:--accent .6s ease,--warm .6s ease;
+}
+:root[data-mode="edit"]{--accent:#ff9466;--warm:#9fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+a:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));position:relative;z-index:1}
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin:0 0 36px;line-height:1.15}
+p{margin:0 0 1em;max-width:62ch}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:max(20px,env(safe-area-inset-top)) 0 20px;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;text-decoration:none;font-size:1.1rem}
+.tg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tg button{font:600 .92rem var(--sans);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .2s,color .2s;min-height:44px}
+.tg button[aria-pressed="true"]{background:var(--accent);color:#12111f}
+.menu{display:flex;gap:22px;font-size:.95rem;color:var(--muted);flex-wrap:wrap}
+.menu a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.menu a:hover{color:var(--text)}
+
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:48px 0 96px}
+.id{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.photo{width:132px;height:132px;border-radius:28px;background:var(--surface);display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;flex:none;border:0;overflow:visible;position:relative;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.photo img{width:100%;height:100%;object-fit:cover;display:none;border-radius:inherit}
+.photo.has-img img{display:block}.photo.has-img span{display:none}
+.photo::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--ang),transparent 0 55%,var(--accent) 78%,var(--warm) 90%,transparent);animation:spin 4s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.id b{display:block;font-size:1.25rem}
+.id small{display:block;color:var(--muted);font-size:.95rem}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#5ee0a0;box-shadow:0 0 0 3px rgba(94,224,160,.2)}
+
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.4rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin:0 0 24px}
+.hero h1 span{color:var(--muted);font-weight:400}
+.hero h1,.proj h3,.facts span{overflow-wrap:anywhere}
+.lead{font-size:1.2rem;color:var(--muted);margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:border-color .2s,filter .2s}
+.btn.main{background:var(--accent);color:#12111f;border-color:var(--accent)}
+.btn.main:hover{filter:brightness(1.12)}
+.btn:not(.main):hover{border-color:var(--accent)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(4,3,14,.55)}
+.panel .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 .8rem var(--mono);color:var(--muted)}
+.panel .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.tl{padding:18px 16px 22px;position:relative}
+.tr{position:relative;height:34px;margin-bottom:8px;border-radius:6px;background:rgba(255,255,255,.03)}
+.tr i{position:absolute;top:3px;bottom:3px;border-radius:5px;background:color-mix(in srgb,var(--accent) 70%,#12111f)}
+.tr.v2 i{background:color-mix(in srgb,var(--warm) 60%,#12111f)}
+.tr.a i{background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 5px);opacity:.7;-webkit-mask:linear-gradient(transparent 20%,#000 20% 80%,transparent 80%);mask:linear-gradient(transparent 20%,#000 20% 80%,transparent 80%)}
+.tl label{position:absolute;left:16px;top:2px;font:400 .7rem var(--mono);color:var(--muted)}
+.ph{position:absolute;top:10px;bottom:12px;left:16px;width:2px;background:var(--text);animation:play 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+.ph::before{content:"";position:absolute;top:-4px;left:-5px;border:6px solid transparent;border-top-color:var(--text)}
+@keyframes play{to{left:calc(16px + (100% - 32px)*.38)}}
+.tc{font:500 .8rem var(--mono);color:var(--muted);margin-top:6px}
+.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.in.d2{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts li span:first-child{color:var(--muted)}
+.proj{display:grid;grid-template-columns:1fr 1.4fr auto;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding-left .25s;position:relative}
+.proj:first-of-type{border-top:1px solid var(--line)}.proj:hover{padding-left:12px}
+.proj h3{margin:0;font-size:1.35rem;letter-spacing:-.01em}.proj p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font:400 .78rem var(--mono);color:var(--warm);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.go{font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}.go:hover{text-decoration:underline}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.skills h3{font-size:1rem;margin:0 0 14px;color:var(--muted);font-weight:600}
+.skills ul{list-style:none;margin:0;padding:0}.skills li{padding:6px 0}
+.contact h2{font-size:clamp(2rem,5vw,3.4rem);max-width:16ch}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:32px}
+.mail{display:inline-block;font-size:clamp(1.3rem,3vw,2rem);font-weight:600;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px;word-break:break-all}
+.copy{font:600 .95rem var(--sans);color:var(--text);background:none;border:1px solid var(--line);border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;transition:border-color .2s}.copy:hover{border-color:var(--accent)}
+.links{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted)}.links a{text-decoration:none}.links a:hover{color:var(--text)}
+footer{padding:32px 0 max(32px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.vcard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);transition:border-color .2s;position:relative}
+.vcard:hover{border-color:var(--accent)}
+.thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,#12111f),color-mix(in srgb,var(--warm) 35%,#12111f))}
+.thumb::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(18,17,31,.65)}
+.thumb::after{content:"";position:relative;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent var(--text);margin-left:4px}
+.fmt{position:absolute;left:12px;bottom:12px;font:500 .75rem var(--mono);background:rgba(18,17,31,.8);padding:3px 9px;border-radius:6px}
+.vbody{padding:16px 18px 20px}.vbody h3{margin:0 0 6px;font-size:1.15rem}.vbody p{margin:0;color:var(--muted);font-size:.95rem}
+.tm{list-style:none;margin:0;padding:0 0 0 28px;border-left:1px solid var(--line)}
+.tm li{position:relative;padding:0 0 32px}.tm li:last-child{padding-bottom:0}
+.tm li::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tm time{font:500 .82rem var(--mono);color:var(--warm)}
+.tm h3{margin:4px 0;font-size:1.2rem}.tm p{margin:0;color:var(--muted)}
+
+/* Card Bento Grid de Skills (inspirado na referência) */
+.bento-skills{
+  background:linear-gradient(160deg,#1f1d36 0%,#161428 100%);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:32px 28px 26px;
+  box-shadow:0 26px 64px rgba(4,3,14,.62);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:32px;
+  position:relative;
+}
+.bento-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px 16px;
+  place-items:center;
+  padding:6px 4px;
+}
+.bento-item{
+  width:56px;
+  height:56px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.04);
+  position:relative;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;
+  cursor:default;
+}
+.bento-item svg{
+  width:34px;
+  height:34px;
+  display:block;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));
+}
+.bento-item:hover{
+  transform:translateY(-4px) scale(1.07);
+  background:rgba(255,255,255,.06);
+  border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.bento-item::after{
+  content:attr(data-name);
+  position:absolute;
+  bottom:calc(100% + 8px);
+  left:50%;
+  transform:translateX(-50%) translateY(4px);
+  background:#0e0d1a;
+  color:var(--text);
+  border:1px solid var(--line);
+  font:500 .74rem var(--mono);
+  padding:4px 9px;
+  border-radius:7px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s,transform .18s;
+  z-index:5;
+}
+.bento-item:hover::after{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+.bento-foot{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  padding-top:4px;
+}
+.bento-kicker{
+  display:block;
+  font-size:.92rem;
+  color:var(--muted);
+  margin-bottom:2px;
+  font-weight:400;
+}
+.bento-title{
+  display:block;
+  font-size:clamp(1.75rem,3vw,2.15rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.05;
+  color:var(--text);
+}
+.bento-go{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--text);
+  color:#12111f;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  flex:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s;
+}
+.bento-go svg{
+  width:22px;
+  height:22px;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.bento-go:hover{
+  background:var(--accent);
+  transform:scale(1.06);
+}
+.bento-go:hover svg{
+  transform:translate(2px,-2px);
+}
+body.is-editing .bento-item{
+  cursor:pointer;
+  outline:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);
+}
+body.is-editing .bento-item:hover{
+  outline:2px solid var(--accent);
+}
+.study{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.study li{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.study h3{margin:0 0 4px;font-size:1.2rem}.study p{margin:0;color:var(--muted)}
+.st{font:500 .78rem var(--mono);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;color:var(--muted)}
+.st.now{border-color:var(--accent);color:var(--accent)}
+
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,15%),color-mix(in srgb,var(--accent) 13%,transparent),transparent 65%)}
+.glow.show{display:block!important;background:radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%)}
+main{transition:opacity .2s ease,transform .2s ease}
+main.out{opacity:0;transform:translateY(10px)}
+main.enter{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (hover:none){.glow{display:none}.proj:hover{padding-left:0}}
+
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:70;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--warm));transform-origin:left;transform:scaleX(var(--p,0))}
+.tcur{display:inline-block;width:.07em;height:.85em;margin-left:.06em;background:var(--accent);vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+.fx{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));z-index:60;display:flex;gap:10px;align-items:center}
+.fxb{font:600 .92rem var(--sans);background:var(--accent);color:#12111f;border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;box-shadow:0 10px 30px rgba(4,3,14,.5);transition:transform .15s,filter .15s}
+.fxb:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.fxb.sec{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.fxb.sec:hover{border-color:var(--accent)}
+.fxp{position:absolute;right:0;bottom:calc(100% + 10px);width:min(270px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 20px 50px rgba(4,3,14,.6)}
+.fxp p{margin:6px 10px 8px;font-size:.82rem;color:var(--muted)}
+.fxp button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);font:500 .95rem var(--sans);padding:0 12px;min-height:44px;border-radius:8px;cursor:pointer}
+.fxp button:hover{background:rgba(255,255,255,.06)}
+
+/* =========================================================
+   ESTILOS DO MODO EDITOR VISUAL INTEGRADO
+   ========================================================= */
+body.is-editing{padding-top:64px}
+body.is-editing .rv{opacity:1!important;transform:none!important}
+body.is-editing .tcur{display:none!important}
+body.is-editing [contenteditable="true"]{
+  outline:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);
+  outline-offset:4px;
+  border-radius:4px;
+  cursor:text;
+  transition:outline-color .15s,background .15s;
+}
+body.is-editing [contenteditable="true"]:hover{
+  outline:1px dashed var(--accent);
+  background:rgba(255,255,255,.03);
+}
+body.is-editing [contenteditable="true"]:focus{
+  outline:2px solid var(--accent);
+  background:rgba(140,155,255,.08);
+}
+body.is-editing .photo{cursor:pointer}
+body.is-editing .photo::after{
+  content:"Trocar foto";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:rgba(18,17,31,.78);
+  color:#fff;
+  font:600 .8rem var(--sans);
+  display:grid;
+  place-items:center;
+  opacity:0;
+  transition:opacity .2s;
+}
+body.is-editing .photo:hover::after{opacity:1}
+
+/* Barra superior do Editor Visual */
+.ed-bar{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  background:rgba(27,25,48,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--accent);
+  padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 12px 32px rgba(4,3,14,.65);
+}
+.ed-info{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.ed-dot{width:10px;height:10px;border-radius:50%;background:#5ee0a0;box-shadow:0 0 0 3px rgba(94,224,160,.25)}
+.ed-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ed-btn{
+  font:600 .85rem var(--sans);
+  padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text);cursor:pointer;min-height:38px;
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.ed-btn:hover{border-color:var(--accent)}
+.ed-btn.primary{background:var(--accent);color:#12111f;border-color:var(--accent)}
+.ed-btn.primary:hover{filter:brightness(1.1)}
+.ed-btn.danger{color:#ff8080;border-color:rgba(255,128,128,.3)}
+.ed-btn.danger:hover{border-color:#ff8080;background:rgba(255,128,128,.1)}
+
+/* Controles contextuais dentro dos itens quando editando */
+.ed-ctrl{
+  display:none;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+}
+body.is-editing .ed-ctrl{display:inline-flex}
+.ed-mini{
+  font:500 .76rem var(--mono);
+  padding:4px 9px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--muted);
+  cursor:pointer;
+}
+.ed-mini:hover{border-color:var(--accent);color:var(--text)}
+.ed-mini.del{color:#ff8a8a}
+.ed-mini.del:hover{border-color:#ff8a8a;background:rgba(255,138,138,.12)}
+.ed-add{
+  display:none;
+  margin-top:20px;
+  font:600 .88rem var(--sans);
+  padding:10px 16px;
+  border-radius:10px;
+  border:1px dashed var(--accent);
+  background:rgba(140,155,255,.07);
+  color:var(--accent);
+  cursor:pointer;
+}
+body.is-editing .ed-add{display:inline-flex;align-items:center;gap:8px}
+body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
+
+/* Toast de feedback */
+.ed-toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--surface);color:var(--text);border:1px solid var(--accent);
+  padding:10px 20px;border-radius:999px;font:600 .9rem var(--sans);
+  box-shadow:0 16px 40px rgba(4,3,14,.7);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:100;
+}
+.ed-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Modal para editar links / e-mail / tags */
+.ed-modal-bg{
+  position:fixed;inset:0;background:rgba(10,9,20,.78);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:20px;z-index:110;
+}
+.ed-modal{
+  width:min(460px,100%);background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(4,3,14,.75);
+}
+.ed-modal h3{margin:0 0 6px;font-size:1.25rem}
+.ed-modal p{margin:0 0 18px;font-size:.9rem;color:var(--muted)}
+.ed-field{margin-bottom:14px}
+.ed-field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-family:var(--mono)}
+.ed-field input{
+  width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text);font:400 .95rem var(--sans);
+}
+.ed-field input:focus{outline:2px solid var(--accent);border-color:transparent}
+.ed-modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+@media (min-width:1400px){
+  .wrap{max-width:1200px}
+  .hero h1{font-size:4.8rem}
+  .photo{width:150px;height:150px}
+}
+@media (max-width:1024px){
+  .hero{gap:32px}
+  .proj{gap:20px}
+  .skills{gap:28px}
+}
+@media (max-width:820px){
+  .hero,.about{grid-template-columns:1fr;gap:36px}
+  .hero{padding:32px 0 64px}
+  section{padding:64px 0}
+  .proj{grid-template-columns:1fr auto;gap:10px 16px}
+  .proj>div{grid-column:1;grid-row:1}
+  .proj>a{grid-column:2;grid-row:1}
+  .proj>p{grid-column:1/-1;grid-row:2}
+  .skills{gap:24px}
+  nav{gap:12px}
+  .menu{width:100%;order:3;justify-content:flex-start;gap:0 20px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+  nav{padding:max(14px,env(safe-area-inset-top)) 0 14px}
+  .tg{width:100%;order:2}
+  .tg button{flex:1;padding:10px 8px;font-size:.9rem}
+  .menu{font-size:.92rem;gap:8px}
+  .hero{padding:24px 0 56px}
+  .id{gap:16px;margin-bottom:22px}
+  .photo{width:96px;height:96px;border-radius:22px}
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem);letter-spacing:-.03em}
+  .lead{font-size:1.05rem;margin-bottom:24px}
+  .cta .btn{flex:1 1 100%}
+  .tl{padding:14px 12px 18px}
+  section{padding:52px 0}
+  h2{margin-bottom:26px}
+  .skills{grid-template-columns:1fr;gap:24px}
+  .facts li{flex-direction:column;gap:2px;padding:12px 0}
+  .proj{padding:24px 0}
+  .mail{font-size:1.15rem}
+  .links{gap:14px 22px}
+  .links a{min-height:44px;display:inline-flex;align-items:center}
+  .bento-skills{padding:24px 20px 22px;gap:26px}
+  .bento-grid{gap:16px 10px}
+  .bento-item{width:48px;height:48px;border-radius:13px}
+  .bento-item svg{width:28px;height:28px}
+  .study li{flex-direction:column;gap:10px}
+  body.is-editing{padding-top:105px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .in,.caret{animation:none}
+  .ph{animation:none;left:calc(16px + (100% - 32px)*.38)}
+  .proj{transition:none}
+  .rv{opacity:1;transform:none;transition:none}
+  main{transition:none}
+  main.enter{animation:none}
+  .photo{transform:none!important;transition:none}
+  .photo::before{animation:none}
+  .glow,.fx{display:none}
+  .tcur{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i></i></div>
+
+<!-- Barra Superior do Modo Editor Visual (oculta por padrão) -->
+<div class="ed-bar" id="edBar" hidden data-editor-ui>
+  <div class="ed-info">
+    <span class="ed-dot"></span>
+    <strong>Modo Editor Visual</strong>
+    <span style="color:var(--muted);font-size:.82rem">— Clique em qualquer texto para editar</span>
+  </div>
+  <div class="ed-actions">
+    <button type="button" class="ed-btn" id="edPhotoBtn">Trocar foto</button>
+    <button type="button" class="ed-btn" id="edCopyHtmlBtn">Copiar HTML</button>
+    <button type="button" class="ed-btn primary" id="edDownloadBtn">Baixar index.html</button>
+    <button type="button" class="ed-btn danger" id="edResetBtn" title="Restaurar alterações salvas no navegador">Resetar</button>
+    <button type="button" class="ed-btn" id="edCloseBtn">Concluir</button>
+  </div>
+  <input type="file" id="edPhotoInput" accept="image/*" hidden>
+</div>
+
+<!-- Controles Flutuantes (Editar Página + Ver Efeitos) -->
+<div class="fx" data-editor-ui>
+  <button type="button" class="fxb sec" id="editToggleBtn" title="Ativar editor visual direto na página">Editar página</button>
+  <button type="button" class="fxb" id="fxb" aria-expanded="false" aria-controls="fxp">Ver efeitos</button>
+  <div class="fxp" id="fxp" hidden>
+    <p>Toque para ver cada efeito funcionando.</p>
+    <button type="button" data-d="title">Título digitando</button>
+    <button type="button" data-d="mode">Troca de modo</button>
+    <button type="button" data-d="glow">Brilho do mouse</button>
+    <button type="button" data-d="photo">Foto em 3D</button>
+    <button type="button" data-d="scroll">Seções e barra de progresso</button>
+  </div>
+</div>
+
+<!-- Modal para edição de Links e Tags -->
+<div class="ed-modal-bg" id="edModal" hidden data-editor-ui>
+  <div class="ed-modal" role="dialog" aria-modal="true" aria-labelledby="edModalTitle">
+    <h3 id="edModalTitle">Editar item</h3>
+    <p id="edModalDesc">Atualize os dados abaixo.</p>
+    <div id="edModalBody"></div>
+    <div class="ed-modal-foot">
+      <button type="button" class="ed-btn" id="edModalCancel">Cancelar</button>
+      <button type="button" class="ed-btn primary" id="edModalSave">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="ed-toast" id="edToast" data-editor-ui></div>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#" data-s="top">Luiz Brito</a>
+    <div class="tg" role="group" aria-label="Escolher perfil">
+      <button type="button" data-m="dev" aria-pressed="true">Eng. de Software</button>
+      <button type="button" data-m="edit" aria-pressed="false">Editor de vídeo</button>
+    </div>
+    <div class="menu">
+      <a href="#" data-s="sobre">Sobre</a>
+      <a href="#" data-s="trajetoria">Trajetória</a>
+      <a href="#" data-s="projetos">Projetos</a>
+      <a href="#" data-s="skills">Ferramentas</a>
+      <a href="#" data-s="contato">Contato</a>
+    </div>
+  </nav>
+
+  <main data-view="dev">
+    <header class="hero" data-s-id="top">
+      <div class="in">
+        <div class="id">
+          <div class="photo has-img" title="Clique para trocar a foto no modo editor"><img id="profile-photo" alt="Foto de perfil de Luiz Brito" src="data:image/jpeg;base64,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"><span>Sua foto aqui</span></div>
+          <div><b>Luiz Brito</b><small>Estudante de Engenharia de Software</small><span class="badge"><i></i>Disponível para estágio</span></div>
+        </div>
+        <h1>Estudante de Engenharia de Software<br><span>aprendendo a transformar ideias em software.</span></h1>
+        <p class="lead">Estudo e construo sites, aplicativos e APIs, buscando código limpo, organizado e fácil de manter.</p>
+        <div class="cta">
+          <a class="btn main" href="#" data-s="projetos">Ver projetos</a>
+          <a class="btn" href="#" data-s="contato">Falar comigo</a>
+          <a class="btn" href="https://www.linkedin.com/in/luizbritx/" target="_blank" rel="noopener">Currículo no LinkedIn</a>
+        </div>
+      </div>
+      <div class="bento-skills in d2" id="bentoSkillsCard" aria-label="Principais habilidades e tecnologias">
+        <div class="bento-grid" id="bentoGrid">
+          <!-- Linha 1: HTML5, CSS3, JavaScript, TypeScript -->
+          <div class="bento-item" data-tech="html" data-name="HTML5" title="HTML5">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M5 3h22l-2 22.5L16 28l-9-2.5L5 3z" fill="#E44D26"/><path d="M16 5v20.9l7.3-2L25 5H16z" fill="#F16529"/><path d="M16 12.5h-4.1l-.3-3.2H16V6.2H8.2l.9 9.5H16v-3.2zm0 8.3l-3.4-.9-.2-2.4H9.3l.4 4.8 6.3 1.8v-3.3z" fill="#EBEBEB"/><path d="M16 12.5v3.2h3.8l-.4 4.1-3.4.9v3.3l6.3-1.8.8-9.7H16zm0-6.3v3.1h7.5l.3-3.1H16z" fill="#fff"/></svg>
+          </div>
+          <div class="bento-item" data-tech="css" data-name="CSS3" title="CSS3">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M5 3h22l-2 22.5L16 28l-9-2.5L5 3z" fill="#1572B6"/><path d="M16 5v20.9l7.3-2L25 5H16z" fill="#33A9DC"/><path d="M16 12.5H9.1l.3 3.2H16v-3.2zm0-6.3H8.5l.3 3.1H16V6.2zm0 14.6l-3.4-.9-.2-2.4H9.3l.4 4.8 6.3 1.8v-3.3z" fill="#EBEBEB"/><path d="M16 12.5v3.2h3.7l-.4 4.1-3.3.9v3.3l6.3-1.8.8-9.7H16zm0-6.3v3.1h7.4l.3-3.1H16z" fill="#fff"/></svg>
+          </div>
+          <div class="bento-item" data-tech="js" data-name="JavaScript" title="JavaScript">
+            <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" fill="#F7DF1E"/><path d="M13.8 21.8c0 1.9-1.1 2.8-2.8 2.8-1.5 0-2.4-.8-2.8-1.7l1.6-1c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2v-6.2h1.8v6.4zm5.7 2.8c-1.8 0-3-.9-3.6-2l1.6-1c.4.7 1 1.2 2 1.2.8 0 1.4-.4 1.4-1 0-.7-.5-.9-1.5-1.4l-.5-.2c-1.5-.6-2.5-1.4-2.5-3.1 0-1.5 1.2-2.7 3-2.7 1.3 0 2.3.5 2.9 1.7l-1.6 1c-.3-.6-.7-.9-1.3-.9-.6 0-1 .4-1 .9 0 .6.4.9 1.3 1.3l.5.2c1.8.8 2.8 1.5 2.8 3.3 0 1.8-1.4 2.8-3.5 2.8z" fill="#12111f"/></svg>
+          </div>
+          <div class="bento-item" data-tech="ts" data-name="TypeScript" title="TypeScript">
+            <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" fill="#3178C6"/><path d="M14.7 16.6H12v8.2h-2v-8.2H7.3v-1.7h7.4v1.7zm5.1 8.4c-1.6 0-2.8-.6-3.4-1.6l1.4-1c.5.7 1.1 1 2 1 .8 0 1.3-.3 1.3-.9 0-.5-.4-.8-1.4-1.1l-.7-.2c-1.5-.5-2.3-1.2-2.3-2.6 0-1.5 1.2-2.5 3-2.5 1.4 0 2.4.5 3 1.4l-1.4 1c-.4-.5-.9-.8-1.6-.8-.7 0-1.1.3-1.1.8 0 .5.4.7 1.3 1l.7.2c1.6.5 2.5 1.2 2.5 2.7 0 1.6-1.3 2.6-3.3 2.6z" fill="#fff"/></svg>
+          </div>
+
+          <!-- Linha 2: React, Node.js, Python, PostgreSQL -->
+          <div class="bento-item" data-tech="react" data-name="React" title="React">
+            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2.6" fill="#61DAFB"/><ellipse cx="16" cy="16" rx="12" ry="4.6" stroke="#61DAFB" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="12" ry="4.6" transform="rotate(60 16 16)" stroke="#61DAFB" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="12" ry="4.6" transform="rotate(120 16 16)" stroke="#61DAFB" stroke-width="1.7"/></svg>
+          </div>
+          <div class="bento-item" data-tech="node" data-name="Node.js" title="Node.js">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5L26.8 9.7v12.6L16 28.5 5.2 22.3V9.7L16 3.5z" stroke="#83CD29" stroke-width="2" fill="rgba(131,205,41,.1)"/><path d="M13.5 18.8c0 1.1-.7 1.7-1.7 1.7-.9 0-1.5-.5-1.7-1.1l1.1-.6c.2.3.4.5.7.5.4 0 .6-.2.6-.7v-4.2h1v4.4zm4.8 1.7c-1.2 0-2-.6-2.4-1.3l1.1-.6c.3.4.7.8 1.3.8.6 0 .9-.3.9-.7 0-.4-.3-.6-1-.9l-.4-.2c-1-.4-1.6-.9-1.6-2 0-1 .8-1.8 2-1.8.9 0 1.5.3 1.9 1.1l-1 .6c-.2-.4-.5-.6-.9-.6-.4 0-.7.3-.7.6 0 .4.3.6.9.8l.4.2c1.2.5 1.8 1 1.8 2.2 0 1.2-.9 1.8-2.3 1.8z" fill="#83CD29"/></svg>
+          </div>
+          <div class="bento-item" data-tech="python" data-name="Python" title="Python">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M15.8 4c-4.5 0-4.2 1.9-4.2 1.9v2h4.3v.6H9.9S7 8.2 7 12.6c0 4.4 2.5 4.2 2.5 4.2h1.5v-2s-.1-2.5 2.5-2.5h4.2s2.4 0 2.4-2.3V6.3S20.5 4 15.8 4zm-2.3 1.4a.8.8 0 110 1.6.8.8 0 010-1.6z" fill="#3776AB"/><path d="M16.2 28c4.5 0 4.2-1.9 4.2-1.9v-2h-4.3v-.6h6s2.9.3 2.9-4.1c0-4.4-2.5-4.2-2.5-4.2H21v2s.1 2.5-2.5 2.5h-4.2s-2.4 0-2.4 2.3v3.7S11.5 28 16.2 28zm2.3-1.4a.8.8 0 110-1.6.8.8 0 010 1.6z" fill="#FFD43B"/></svg>
+          </div>
+          <div class="bento-item" data-tech="postgres" data-name="PostgreSQL" title="PostgreSQL">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 5c-5.5 0-9.5 3.6-9.5 8.8 0 3.7 2 6.8 5.2 8.1v3.6c0 1.4 1.1 2.5 2.5 2.5 1.2 0 2.2-.8 2.4-2h1.2c3.8 0 7.7-2.9 7.7-8.7C25.5 8.5 21.3 5 16 5z" fill="#336791"/><circle cx="13" cy="13" r="1.4" fill="#fff"/><circle cx="19" cy="13" r="1.4" fill="#fff"/><path d="M16 15.5v7.5c0 1.3-.9 2-2 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+
+          <!-- Linha 3: Git, GitHub, Figma, IA / Automação -->
+          <div class="bento-item" data-tech="git" data-name="Git" title="Git">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M27.3 14.7L17.3 4.7a1.8 1.8 0 00-2.6 0l-2.1 2.1 2.6 2.6a2.1 2.1 0 012.7 2.7l2.5 2.5a2.1 2.1 0 11-1.3 1.2l-2.3-2.3v6.1a2.1 2.1 0 11-1.7 0v-6.2a2.1 2.1 0 01-1.1-2.8l-2.6-2.6-6.8 6.8a1.8 1.8 0 000 2.6l10 10a1.8 1.8 0 002.6 0l10-10a1.8 1.8 0 000-2.6z" fill="#F05032"/></svg>
+          </div>
+          <div class="bento-item" data-tech="github" data-name="GitHub" title="GitHub">
+            <svg viewBox="0 0 32 32" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 4C9.37 4 4 9.37 4 16c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0028 16c0-6.63-5.37-12-12-12z" fill="#ecebf7"/></svg>
+          </div>
+          <div class="bento-item" data-tech="figma" data-name="Figma" title="Figma">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M12 28a4 4 0 004-4v-4h-4a4 4 0 000 8z" fill="#0ACF83"/><path d="M8 16a4 4 0 014-4h4v8h-4a4 4 0 01-4-4z" fill="#A259FF"/><path d="M8 8a4 4 0 014-4h4v8h-4a4 4 0 01-4-4z" fill="#F24E1E"/><path d="M16 4h4a4 4 0 010 8h-4V4z" fill="#FF7262"/><path d="M24 16a4 4 0 11-8 0 4 4 0 018 0z" fill="#1ABCFE"/></svg>
+          </div>
+          <div class="bento-item" data-tech="ai" data-name="IA & Prompts" title="IA & Prompts">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M25.6 13.7a6.2 6.2 0 00-.5-5.1 6.3 6.3 0 00-6.8-3 6.2 6.2 0 00-4.7-2.1 6.3 6.3 0 00-6 4.4 6.2 6.2 0 00-4.1 3 6.3 6.3 0 00.8 7.4 6.2 6.2 0 00.5 5.1 6.3 6.3 0 006.8 3 6.2 6.2 0 004.7 2.1 6.3 6.3 0 006-4.4 6.2 6.2 0 004.1-3 6.3 6.3 0 00-.8-7.4z" stroke="#ecebf7" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" stroke="#ecebf7" stroke-width="1.6"/></svg>
+          </div>
+        </div>
+
+        <div class="bento-foot">
+          <div>
+            <span class="bento-kicker" id="bentoKicker">Mais usadas</span>
+            <strong class="bento-title" id="bentoTitle">Skills</strong>
+          </div>
+          <a class="bento-go" href="#" data-s="skills" aria-label="Ir para seção de tecnologias">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section data-s-id="sobre">
+      <h2>Sobre mim</h2>
+      <div class="about">
+        <div>
+          <p>Sou estudante de Engenharia de Software e gosto de entender o problema antes de escrever a primeira linha de código. Meu objetivo é aprender na prática e entregar soluções simples, rápidas e que as pessoas realmente usem.</p>
+          <p>Trabalho do design da interface até o servidor, com atenção a desempenho, acessibilidade e código limpo.</p>
+        </div>
+        <ul class="facts" id="dev-facts">
+          <li><span>Situação</span><span>Cursando</span></li>
+          <li><span>Foco atual</span><span>Aplicações web</span></li>
+          <li><span>Formação</span><span>Engenharia de Software (cursando)</span></li>
+          <li><span>Idiomas</span><span>Português, Inglês</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-s-id="trajetoria">
+      <h2>Formação e cursos</h2>
+      <ol class="tm" id="dev-tm">
+        <li>
+          <time>Ano — atualmente</time>
+          <h3>Engenharia de Software</h3>
+          <p>Nome da sua instituição. Conte em uma frase o que você já estuda.</p>
+          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
+        </li>
+        <li>
+          <time>Ano</time>
+          <h3>Curso ou certificado</h3>
+          <p>Plataforma ou escola e o que você aprendeu.</p>
+          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
+        </li>
+        <li>
+          <time>Ano</time>
+          <h3>Primeiro projeto pessoal</h3>
+          <p>Qual problema você resolveu e com quais tecnologias.</p>
+          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
+        </li>
+      </ol>
+      <button type="button" class="ed-add" data-add="dev-tm" data-editor-ui>+ Adicionar etapa na trajetória</button>
+    </section>
+
+    <section data-s-id="projetos">
+      <h2>Projetos</h2>
+      <div id="dev-projs">
+        <article class="proj">
+          <div>
+            <h3>Nome do projeto 1</h3>
+            <div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-edit-tags>Editar tags</button>
+              <button type="button" class="ed-mini" data-edit-link>Editar link</button>
+              <button type="button" class="ed-mini del" data-remove="article">Remover</button>
+            </div>
+          </div>
+          <p>Descreva em uma ou duas frases o que o projeto faz, qual problema resolve e qual foi o seu papel.</p>
+          <a class="go" href="#">Ver projeto</a>
+        </article>
+        <article class="proj">
+          <div>
+            <h3>Nome do projeto 2</h3>
+            <div class="tags"><span>TypeScript</span><span>Next.js</span><span>Tailwind</span></div>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-edit-tags>Editar tags</button>
+              <button type="button" class="ed-mini" data-edit-link>Editar link</button>
+              <button type="button" class="ed-mini del" data-remove="article">Remover</button>
+            </div>
+          </div>
+          <p>Conte o resultado: quantas pessoas usam, quanto tempo economiza ou qual desafio técnico você superou.</p>
+          <a class="go" href="#">Ver projeto</a>
+        </article>
+        <article class="proj">
+          <div>
+            <h3>Nome do projeto 3</h3>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>Docker</span></div>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-edit-tags>Editar tags</button>
+              <button type="button" class="ed-mini" data-edit-link>Editar link</button>
+              <button type="button" class="ed-mini del" data-remove="article">Remover</button>
+            </div>
+          </div>
+          <p>Explique a ideia, as tecnologias escolhidas e por que elas fazem sentido para esse caso.</p>
+          <a class="go" href="#">Ver projeto</a>
+        </article>
+      </div>
+      <button type="button" class="ed-add" data-add="dev-projs" data-editor-ui>+ Adicionar novo projeto</button>
+    </section>
+
+    <section data-s-id="estudando">
+      <h2>Estudando agora</h2>
+      <ul class="study" id="dev-study">
+        <li>
+          <div>
+            <h3>Python</h3>
+            <p>O que você está fazendo com ela: curso, projeto pessoal ou livro.</p>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-toggle-status>Alternar status</button>
+              <button type="button" class="ed-mini del" data-remove="li">Remover</button>
+            </div>
+          </div>
+          <span class="st now">Estudando</span>
+        </li>
+        <li>
+          <div>
+            <h3>JavaScript</h3>
+            <p>Diga por que quer aprender e o que pretende construir com ela.</p>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-toggle-status>Alternar status</button>
+              <button type="button" class="ed-mini del" data-remove="li">Remover</button>
+            </div>
+          </div>
+          <span class="st">Próxima</span>
+        </li>
+      </ul>
+      <button type="button" class="ed-add" data-add="dev-study" data-editor-ui>+ Adicionar assunto de estudo</button>
+    </section>
+
+    <section data-s-id="skills">
+      <h2>Tecnologias</h2>
+      <div class="skills">
+        <div>
+          <h3>Front-end</h3>
+          <ul><li>HTML e CSS</li><li>JavaScript e TypeScript</li><li>React</li></ul>
+          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
+        </div>
+        <div>
+          <h3>Back-end</h3>
+          <ul><li>Node.js</li><li>Python</li><li>APIs REST</li></ul>
+          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
+        </div>
+        <div>
+          <h3>Ferramentas</h3>
+          <ul><li>Git e GitHub</li><li>Docker</li><li>Bancos SQL e NoSQL</li></ul>
+          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main data-view="edit" hidden>
+    <header class="hero" data-s-id="top">
+      <div class="in">
+        <div class="id">
+          <div class="photo has-img" title="Clique para trocar a foto no modo editor"><img data-sync-photo alt="Foto de perfil de Luiz Brito" src=""><span>Sua foto aqui</span></div>
+          <div><b>Luiz Brito</b><small>Editor de vídeo</small><span class="badge"><i></i>Aceitando projetos</span></div>
+        </div>
+        <h1>Editor de vídeo<br><span>que dá ritmo à sua história.</span></h1>
+        <p class="lead">Edito vídeos para redes sociais, YouTube e marcas, com corte preciso, boa trilha e acabamento cuidadoso.</p>
+        <div class="cta">
+          <a class="btn main" href="#" data-s="projetos">Ver trabalhos</a>
+          <a class="btn" href="#" data-s="contato">Pedir orçamento</a>
+        </div>
+      </div>
+      <div class="panel in d2" aria-label="Linha do tempo de edição de vídeo">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>linha do tempo</span></div>
+        <div class="tl">
+          <div class="tr v2"><label>V2</label><i style="left:12%;width:18%"></i><i style="left:36%;width:12%"></i><i style="left:64%;width:22%"></i></div>
+          <div class="tr"><label>V1</label><i style="left:0;width:30%"></i><i style="left:31%;width:27%"></i><i style="left:59%;width:41%"></i></div>
+          <div class="tr a"><label>A1</label><i style="left:0;width:100%"></i></div>
+          <div class="ph"></div>
+          <div class="tc">00:00:14:08</div>
+        </div>
+      </div>
+    </header>
+
+    <section data-s-id="sobre">
+      <h2>Sobre mim</h2>
+      <div class="about">
+        <div>
+          <p>Sou editor de vídeo e acredito que um bom corte é aquele que o público nem percebe. Cuido de roteiro de edição, ritmo, cor e áudio para o vídeo prender a atenção do começo ao fim.</p>
+          <p>Trabalho com criadores de conteúdo, empresas e eventos, sempre cumprindo prazos combinados.</p>
+        </div>
+        <ul class="facts">
+          <li><span>Experiência</span><span>X anos</span></li>
+          <li><span>Especialidade</span><span>Vídeos curtos e YouTube</span></li>
+          <li><span>Entrega média</span><span>2 a 5 dias</span></li>
+          <li><span>Atendimento</span><span>Remoto</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-s-id="trajetoria">
+      <h2>Experiência</h2>
+      <ol class="tm" id="edit-tm">
+        <li>
+          <time>Ano — atualmente</time>
+          <h3>Editor de vídeo freelancer</h3>
+          <p>Tipo de cliente e de vídeo que você edita.</p>
+          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
+        </li>
+        <li>
+          <time>Ano</time>
+          <h3>Curso de edição</h3>
+          <p>Onde estudou e quais ferramentas aprendeu.</p>
+          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
+        </li>
+        <li>
+          <time>Ano</time>
+          <h3>Primeiros vídeos</h3>
+          <p>Como você começou a editar e para quem.</p>
+          <div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>
+        </li>
+      </ol>
+      <button type="button" class="ed-add" data-add="edit-tm" data-editor-ui>+ Adicionar etapa na experiência</button>
+    </section>
+
+    <section data-s-id="projetos">
+      <h2>Vitrine de vídeos</h2>
+      <div class="vgrid" id="edit-vgrid">
+        <a class="vcard" href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">
+          <div class="thumb"><span class="fmt">Reels</span></div>
+          <div class="vbody">
+            <h3>Nome do vídeo 1</h3>
+            <p>Explique o formato, o que você fez na edição e o resultado do vídeo.</p>
+            <div class="tags"><span>Corte dinâmico</span><span>Legendas</span></div>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-edit-tags>Tags</button>
+              <button type="button" class="ed-mini" data-edit-vcard-link>Link</button>
+              <button type="button" class="ed-mini del" data-remove=".vcard">Remover</button>
+            </div>
+          </div>
+        </a>
+        <a class="vcard" href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">
+          <div class="thumb"><span class="fmt">YouTube</span></div>
+          <div class="vbody">
+            <h3>Nome do vídeo 2</h3>
+            <p>Conte o desafio: ritmo, identidade visual da marca ou prazo apertado.</p>
+            <div class="tags"><span>Cor</span><span>Motion</span><span>Áudio</span></div>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-edit-tags>Tags</button>
+              <button type="button" class="ed-mini" data-edit-vcard-link>Link</button>
+              <button type="button" class="ed-mini del" data-remove=".vcard">Remover</button>
+            </div>
+          </div>
+        </a>
+        <a class="vcard" href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">
+          <div class="thumb"><span class="fmt">Documentário</span></div>
+          <div class="vbody">
+            <h3>Nome do vídeo 3</h3>
+            <p>Descreva o cliente, a duração e o que torna esse vídeo especial.</p>
+            <div class="tags"><span>Entrevistas</span><span>Cor</span></div>
+            <div class="ed-ctrl" data-editor-ui>
+              <button type="button" class="ed-mini" data-edit-tags>Tags</button>
+              <button type="button" class="ed-mini" data-edit-vcard-link>Link</button>
+              <button type="button" class="ed-mini del" data-remove=".vcard">Remover</button>
+            </div>
+          </div>
+        </a>
+      </div>
+      <button type="button" class="ed-add" data-add="edit-vgrid" data-editor-ui>+ Adicionar vídeo na vitrine</button>
+    </section>
+
+    <section data-s-id="skills">
+      <h2>Ferramentas</h2>
+      <div class="skills">
+        <div>
+          <h3>Edição</h3>
+          <ul><li>Premiere Pro</li><li>DaVinci Resolve</li><li>CapCut</li></ul>
+          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
+        </div>
+        <div>
+          <h3>Efeitos e motion</h3>
+          <ul><li>After Effects</li><li>Legendas animadas</li><li>Transições</li></ul>
+          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
+        </div>
+        <div>
+          <h3>Cor e áudio</h3>
+          <ul><li>Correção de cor</li><li>Limpeza e mixagem de áudio</li><li>Trilhas e efeitos sonoros</li></ul>
+          <button type="button" class="ed-add" style="margin-top:10px;padding:6px 12px;font-size:.8rem" data-add-skill data-editor-ui>+ Item</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" data-s-id="contato">
+    <h2>Vamos trabalhar juntos?</h2>
+    <div class="mailrow">
+      <a class="mail" id="contactMailLink" href="mailto:luizbritowork@gmail.com">luizbritowork@gmail.com</a>
+      <button type="button" class="copy" id="copyMail">Copiar e-mail</button>
+    </div>
+    <div class="links" id="socialLinks">
+      <a href="https://github.com/luizbritx" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/luizbritx/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@luizbritx" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/luizbritx" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Luiz Brito. Todos os direitos reservados.</footer>
+</div>
+
+<script>
+(function(){
+  var mainPhoto=document.getElementById('profile-photo');
+  if(mainPhoto){
+    document.querySelectorAll('[data-sync-photo]').forEach(function(img){
+      img.src=mainPhoto.src;
+    });
+  }
+
+  var root=document.documentElement;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var busy=false;
+
+  function typeH1(h){
+    if(!h || document.body.classList.contains('is-editing'))return;
+    if(!h._n){
+      var ns0=[],w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);
+      while(w.nextNode())ns0.push(w.currentNode);
+      h._n=ns0;
+      h._f=ns0.map(function(n){return n.nodeValue});
+      h.setAttribute('aria-label',h.textContent);
+    }
+    clearTimeout(h._tm);
+    var old=h.querySelector('.tcur');
+    if(old)old.remove();
+    var ns=h._n,f=h._f;
+    if(RM){ns.forEach(function(n,k){n.nodeValue=f[k]});return}
+    h.style.minHeight='';
+    h.style.minHeight=h.offsetHeight+'px';
+    ns.forEach(function(n){n.nodeValue=''});
+    var cur=document.createElement('span');
+    cur.className='tcur';
+    cur.setAttribute('aria-hidden','true');
+    var i=0,j=0;
+    (function step(){
+      if(document.body.classList.contains('is-editing')){
+        ns.forEach(function(n,k){n.nodeValue=f[k]});
+        h.style.minHeight='';
+        cur.remove();
+        return;
+      }
+      if(i>=ns.length){
+        h.style.minHeight='';
+        h._tm=setTimeout(function(){cur.remove()},1400);
+        return;
+      }
+      if(j<f[i].length){
+        ns[i].nodeValue=f[i].slice(0,++j);
+        ns[i].parentNode.insertBefore(cur,ns[i].nextSibling);
+        h._tm=setTimeout(step,26);
+      }else{
+        i++;j=0;step();
+      }
+    })();
+  }
+
+  function vis(){return document.querySelector('main:not([hidden])')}
+
+  function updateProgress(){
+    var m=root.scrollHeight-innerHeight;
+    root.style.setProperty('--p',m>0?Math.min(1,Math.max(0,scrollY/m)):0);
+  }
+
+  function setMode(m){
+    root.setAttribute('data-mode',m);
+    document.querySelectorAll('main').forEach(function(e){e.hidden=e.getAttribute('data-view')!==m});
+    document.querySelectorAll('.tg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===m))});
+    var logoName=(document.querySelector('.logo')||{textContent:'Luiz Brito'}).textContent.trim();
+    document.title=logoName+' — '+(m==='dev'?'Estudante de Engenharia de Software':'Editor de vídeo');
+    window.scrollTo(0,0);
+    updateProgress();
+  }
+
+  function swap(m){
+    if(root.getAttribute('data-mode')===m||busy)return;
+    if(RM || document.body.classList.contains('is-editing')){setMode(m);return}
+    busy=true;
+    var cur=vis();
+    cur.classList.add('out');
+    setTimeout(function(){
+      setMode(m);
+      cur.classList.remove('out');
+      var n=vis();
+      n.classList.add('enter');
+      typeH1(n.querySelector('h1'));
+      setTimeout(function(){n.classList.remove('enter');busy=false},600);
+    },220);
+  }
+
+  document.querySelectorAll('.tg button').forEach(function(b){
+    b.addEventListener('click',function(){swap(b.getAttribute('data-m'))});
+  });
+
+  document.addEventListener('click',function(e){
+    if(document.body.classList.contains('is-editing'))return;
+    var a=e.target.closest('[data-s]');
+    if(!a)return;
+    e.preventDefault();
+    var id=a.getAttribute('data-s');
+    var m=vis();
+    var inM=m&&m.querySelector('[data-s-id="'+id+'"]');
+    var t=document.querySelector('[data-s-id="'+id+'"]');
+    (inM||t||document.body).scrollIntoView({behavior:RM?'auto':'smooth'});
+  });
+
+  window.__pf={swap:swap,typeH1:typeH1,vis:vis,pg:updateProgress};
+  typeH1(vis().querySelector('h1'));
+
+  var tk=false;
+  addEventListener('scroll',function(){
+    if(!tk){tk=true;requestAnimationFrame(function(){tk=false;updateProgress()})}
+  },{passive:true});
+  addEventListener('resize',updateProgress);
+  updateProgress();
+})();
+</script>
+
+<script>
+(function(){
+  var out=document.getElementById('tout'),inp=document.getElementById('tcmd');
+  if(!out||!inp)return;
+  var hist=[],hIdx=-1;
+
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function add(html,cls){
+    var d=document.createElement('div');
+    if(cls)d.className=cls;
+    d.innerHTML=html;
+    out.appendChild(d);
+    out.scrollTop=out.scrollHeight;
+  }
+  function go(id){
+    var m=document.querySelector('main:not([hidden]) [data-s-id="'+id+'"]')||document.querySelector('[data-s-id="'+id+'"]');
+    if(m)m.scrollIntoView({behavior:'smooth'});
+  }
+
+  var C={
+    ajuda:function(){add('Comandos: ajuda, sobre, estudando, projetos, contato, github, linkedin, limpar')},
+    sobre:function(){add('Luiz Brito, estudante de Engenharia de Software. Gosto de entender o problema antes de escrever a primeira linha de código.')},
+    estudando:function(){add('Abrindo a seção Estudando agora…');go('estudando')},
+    projetos:function(){add('Abrindo os projetos…');go('projetos')},
+    contato:function(){
+      var mailEl=document.getElementById('contactMailLink');
+      var mailTxt=mailEl?mailEl.textContent.trim():'luizbritowork@gmail.com';
+      add('E-mail: <a href="mailto:'+esc(mailTxt)+'">'+esc(mailTxt)+'</a>');
+      go('contato');
+    },
+    github:function(){add('GitHub: <a href="https://github.com/luizbritx" target="_blank" rel="noopener">github.com/luizbritx</a>')},
+    linkedin:function(){add('LinkedIn: <a href="https://www.linkedin.com/in/luizbritx/" target="_blank" rel="noopener">linkedin.com/in/luizbritx</a>')},
+    limpar:function(){out.innerHTML=''}
+  };
+  var AL={help:'ajuda',clear:'limpar',cls:'limpar'};
+
+  function run(v){
+    v=v.trim().toLowerCase();
+    if(!v)return;
+    hist.push(v);
+    hIdx=hist.length;
+    add('<span class="u">&gt; '+esc(v)+'</span>');
+    v=AL[v]||v;
+    if(Object.prototype.hasOwnProperty.call(C,v))C[v]();
+    else add('Comando não encontrado: '+esc(v)+'. Digite ajuda.');
+  }
+
+  add('Bem-vindo! Digite um comando ou toque em um botão abaixo.');
+
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){run(inp.value);inp.value=''}
+    else if(e.key==='ArrowUp'&&hist.length){
+      e.preventDefault();
+      hIdx=Math.max(0,hIdx-1);
+      inp.value=hist[hIdx];
+    }else if(e.key==='ArrowDown'&&hist.length){
+      e.preventDefault();
+      hIdx=Math.min(hist.length,hIdx+1);
+      inp.value=hist[hIdx]||'';
+    }
+  });
+
+  document.querySelectorAll('.tchips button').forEach(function(b){
+    b.addEventListener('click',function(){run(b.getAttribute('data-c'))});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(RM)return;
+  var root=document.documentElement,raf=0,mx=0,my=0;
+
+  window.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    mx=e.clientX;my=e.clientY;
+    if(!raf)raf=requestAnimationFrame(function(){
+      raf=0;
+      root.style.setProperty('--mx',mx+'px');
+      root.style.setProperty('--my',my+'px');
+    });
+  },{passive:true});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}
+      });
+    },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+    window.__io=io;
+    document.querySelectorAll('section').forEach(function(s){s.classList.add('rv');io.observe(s)});
+  }
+
+  document.querySelectorAll('.photo').forEach(function(p){
+    p.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      p.style.setProperty('--ry',(x*18)+'deg');
+      p.style.setProperty('--rx',(-y*18)+'deg');
+    });
+    p.addEventListener('pointerleave',function(){
+      p.style.setProperty('--rx','0deg');
+      p.style.setProperty('--ry','0deg');
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var cb=document.getElementById('copyMail');
+  if(cb)cb.addEventListener('click',function(){
+    var mailEl=document.getElementById('contactMailLink');
+    var t=mailEl?mailEl.textContent.trim():'luizbritowork@gmail.com';
+    function ok(){cb.textContent='Copiado!';setTimeout(function(){cb.textContent='Copiar e-mail'},1800)}
+    function fb(){
+      var a=document.createElement('textarea');
+      a.value=t;a.setAttribute('readonly','');
+      a.style.position='fixed';a.style.opacity='0';
+      document.body.appendChild(a);a.select();
+      try{document.execCommand('copy');ok()}catch(e){cb.textContent='Selecione o e-mail ao lado'}
+      document.body.removeChild(a);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);
+    else fb();
+  });
+
+  var P=window.__pf,btn=document.getElementById('fxb'),pn=document.getElementById('fxp');
+  if(!P||!btn||!pn)return;
+  function close(){pn.hidden=true;btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(){
+    var o=pn.hidden;pn.hidden=!o;btn.setAttribute('aria-expanded',String(o));
+  });
+  document.addEventListener('click',function(e){if(!pn.hidden&&!e.target.closest('.fx'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  function anim(ms,fn,done){
+    var t0=performance.now();
+    (function f(){
+      var k=Math.max(0,Math.min(1,(performance.now()-t0)/ms));
+      fn(k);
+      if(k<1)requestAnimationFrame(f);
+      else if(done)done();
+    })();
+  }
+  function top(){window.scrollTo({top:0,behavior:'smooth'})}
+
+  var D={
+    title:function(){top();P.typeH1(P.vis().querySelector('h1'))},
+    mode:function(){
+      var cur=root.getAttribute('data-mode');
+      top();
+      P.swap(cur==='dev'?'edit':'dev');
+      setTimeout(function(){P.swap(cur)},2800);
+    },
+    glow:function(){
+      var g=document.querySelector('.glow');
+      g.classList.add('show');
+      anim(3600,function(k){
+        root.style.setProperty('--mx',(innerWidth*(.12+.76*k))+'px');
+        root.style.setProperty('--my',(innerHeight*(.5+.28*Math.sin(k*9.4)))+'px');
+      },function(){g.classList.remove('show')});
+    },
+    photo:function(){
+      top();
+      var p=P.vis().querySelector('.photo');
+      setTimeout(function(){
+        anim(3000,function(k){
+          var a=k*12.57;
+          p.style.setProperty('--ry',(Math.sin(a)*16)+'deg');
+          p.style.setProperty('--rx',(Math.cos(a)*11)+'deg');
+        },function(){
+          p.style.setProperty('--ry','0deg');
+          p.style.setProperty('--rx','0deg');
+        });
+      },500);
+    },
+    scroll:function(){
+      var io=window.__io;
+      document.querySelectorAll('section').forEach(function(s){
+        if(io){s.classList.remove('on');io.observe(s)}
+      });
+      window.scrollTo({top:0,behavior:'instant'});
+      setTimeout(function(){
+        var max=root.scrollHeight-innerHeight;
+        anim(5500,function(k){
+          var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+          window.scrollTo({top:max*e,behavior:'instant'});
+        },function(){setTimeout(top,800)});
+      },500);
+    }
+  };
+
+  pn.querySelectorAll('button[data-d]').forEach(function(b){
+    b.addEventListener('click',function(){close();D[b.getAttribute('data-d')]()});
+  });
+})();
+</script>
+
+<!-- =========================================================
+     SCRIPT DO MODO EDITOR VISUAL INTEGRADO
+     Permite editar textos, links, foto, projetos e exportar HTML
+     ========================================================= -->
+<script data-editor-ui>
+(function(){
+  var STORAGE_KEY = 'luiz_brito_portfolio_v1';
+  var editToggleBtn = document.getElementById('editToggleBtn');
+  var edBar = document.getElementById('edBar');
+  var edCloseBtn = document.getElementById('edCloseBtn');
+  var edDownloadBtn = document.getElementById('edDownloadBtn');
+  var edCopyHtmlBtn = document.getElementById('edCopyHtmlBtn');
+  var edResetBtn = document.getElementById('edResetBtn');
+  var edPhotoBtn = document.getElementById('edPhotoBtn');
+  var edPhotoInput = document.getElementById('edPhotoInput');
+  var edToast = document.getElementById('edToast');
+
+  var edModal = document.getElementById('edModal');
+  var edModalTitle = document.getElementById('edModalTitle');
+  var edModalDesc = document.getElementById('edModalDesc');
+  var edModalBody = document.getElementById('edModalBody');
+  var edModalCancel = document.getElementById('edModalCancel');
+  var edModalSave = document.getElementById('edModalSave');
+  var modalSaveCallback = null;
+
+  var toastTimer = null;
+  function showToast(msg){
+    edToast.textContent = msg;
+    edToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      edToast.classList.remove('show');
+    }, 2600);
+  }
+
+  // Restaura alterações salvas anteriormente no localStorage, se existirem
+  function loadSavedState(){
+    try{
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if(!saved) return;
+      var data = JSON.parse(saved);
+      if(data.devHTML){
+        var mDev = document.querySelector('main[data-view="dev"]');
+        if(mDev) mDev.innerHTML = data.devHTML;
+      }
+      if(data.editHTML){
+        var mEdit = document.querySelector('main[data-view="edit"]');
+        if(mEdit) mEdit.innerHTML = data.editHTML;
+      }
+      if(data.contactHTML){
+        var secContact = document.querySelector('section.contact');
+        if(secContact) secContact.innerHTML = data.contactHTML;
+      }
+      if(data.logoText){
+        var logo = document.querySelector('.logo');
+        if(logo) logo.textContent = data.logoText;
+      }
+      if(data.footerText){
+        var ft = document.querySelector('footer');
+        if(ft) ft.textContent = data.footerText;
+      }
+      if(data.photoSrc){
+        syncAllPhotos(data.photoSrc);
+      }
+    }catch(e){}
+  }
+
+  function saveState(){
+    try{
+      var mDev = document.querySelector('main[data-view="dev"]');
+      var mEdit = document.querySelector('main[data-view="edit"]');
+      var secContact = document.querySelector('section.contact');
+      var logo = document.querySelector('.logo');
+      var ft = document.querySelector('footer');
+      var mainPhoto = document.getElementById('profile-photo');
+
+      // Remove atributos temporários de edição antes de serializar
+      var cleanClone = function(el){
+        if(!el) return '';
+        var c = el.cloneNode(true);
+        c.querySelectorAll('[contenteditable]').forEach(function(n){
+          n.removeAttribute('contenteditable');
+        });
+        return c.innerHTML;
+      };
+
+      var payload = {
+        devHTML: cleanClone(mDev),
+        editHTML: cleanClone(mEdit),
+        contactHTML: cleanClone(secContact),
+        logoText: logo ? logo.textContent : 'Luiz Brito',
+        footerText: ft ? ft.textContent : '',
+        photoSrc: mainPhoto ? mainPhoto.src : ''
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    }catch(e){}
+  }
+
+  function syncAllPhotos(src){
+    var mainPhoto = document.getElementById('profile-photo');
+    if(mainPhoto) mainPhoto.src = src;
+    document.querySelectorAll('[data-sync-photo]').forEach(function(img){
+      img.src = src;
+    });
+    document.querySelectorAll('.photo').forEach(function(box){
+      box.classList.add('has-img');
+    });
+  }
+
+  // Seletores de elementos editáveis
+  var EDITABLE_SELECTORS = [
+    '.logo',
+    '.id b',
+    '.id small',
+    '.badge',
+    '.hero h1',
+    '.lead',
+    '.cta .btn',
+    '.bento-kicker',
+    '.bento-title',
+    'section h2',
+    '.about p',
+    '.facts li span',
+    '.tm time',
+    '.tm h3',
+    '.tm p',
+    '.proj h3',
+    '.proj p',
+    '.proj .go',
+    '.vcard .fmt',
+    '.vcard h3',
+    '.vcard p',
+    '.study h3',
+    '.study p',
+    '.skills h3',
+    '.skills li',
+    '.mail',
+    '.links a',
+    'footer'
+  ].join(',');
+
+  function applyEditableAttributes(enable){
+    document.querySelectorAll(EDITABLE_SELECTORS).forEach(function(el){
+      if(enable){
+        // Garante que o texto do h1 esteja completo se a animação ainda estiver rodando
+        if(el.tagName === 'H1' && el._n && el._f){
+          el._n.forEach(function(n, k){ n.nodeValue = el._f[k]; });
+          el.style.minHeight = '';
+          var cur = el.querySelector('.tcur');
+          if(cur) cur.remove();
+        }
+        el.setAttribute('contenteditable', 'true');
+      } else {
+        el.removeAttribute('contenteditable');
+        // Atualiza cache da animação de digitação do H1 caso tenha sido alterado
+        if(el.tagName === 'H1'){
+          delete el._n;
+          delete el._f;
+        }
+      }
+    });
+  }
+
+  function setEditingMode(active){
+    if(active){
+      document.body.classList.add('is-editing');
+      edBar.hidden = false;
+      editToggleBtn.textContent = 'Sair da edição';
+      applyEditableAttributes(true);
+      showToast('Modo editor ativado! Clique em qualquer texto para alterar.');
+    } else {
+      document.body.classList.remove('is-editing');
+      edBar.hidden = true;
+      editToggleBtn.textContent = 'Editar página';
+      applyEditableAttributes(false);
+      saveState();
+      showToast('Alterações salvas localmente!');
+    }
+  }
+
+  editToggleBtn.addEventListener('click', function(){
+    setEditingMode(!document.body.classList.contains('is-editing'));
+  });
+
+  edCloseBtn.addEventListener('click', function(){
+    setEditingMode(false);
+  });
+
+  // Salva automaticamente conforme o usuário digita
+  document.addEventListener('input', function(e){
+    if(!document.body.classList.contains('is-editing')) return;
+    if(e.target && e.target.isContentEditable){
+      // Se editar o e-mail, sincroniza o href mailto:
+      if(e.target.id === 'contactMailLink'){
+        e.target.setAttribute('href', 'mailto:' + e.target.textContent.trim());
+      }
+      saveState();
+    }
+  });
+
+  // Evita que cliques em links naveguem enquanto o modo editor estiver ativo
+  document.addEventListener('click', function(e){
+    if(!document.body.classList.contains('is-editing')) return;
+
+    // Clique na foto de perfil abre seletor de imagem
+    if(e.target.closest('.photo')){
+      e.preventDefault();
+      edPhotoInput.click();
+      return;
+    }
+
+    // Bloqueia abertura de links externos durante a edição
+    var link = e.target.closest('a');
+    if(link && !link.closest('[data-editor-ui]')){
+      e.preventDefault();
+    }
+  }, true);
+
+  // Upload e conversão da foto de perfil para Base64 otimizado
+  edPhotoBtn.addEventListener('click', function(){
+    edPhotoInput.click();
+  });
+
+  edPhotoInput.addEventListener('change', function(){
+    var file = this.files && this.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var canvas = document.createElement('canvas');
+        var maxSide = 480;
+        var w = img.width, h = img.height;
+        if(w > maxSide || h > maxSide){
+          if(w > h){ h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        syncAllPhotos(dataUrl);
+        saveState();
+        showToast('Foto de perfil atualizada!');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    this.value = '';
+  });
+
+  // Funções do Modal auxiliar
+  function openModal(title, desc, fields, onSave){
+    edModalTitle.textContent = title;
+    edModalDesc.textContent = desc;
+    edModalBody.innerHTML = '';
+    fields.forEach(function(f){
+      var wrap = document.createElement('div');
+      wrap.className = 'ed-field';
+      var lbl = document.createElement('label');
+      lbl.textContent = f.label;
+      var inp = document.createElement('input');
+      inp.type = f.type || 'text';
+      inp.value = f.value || '';
+      inp.placeholder = f.placeholder || '';
+      inp.dataset.key = f.key;
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp);
+      edModalBody.appendChild(wrap);
+    });
+    modalSaveCallback = onSave;
+    edModal.hidden = false;
+    var firstInp = edModalBody.querySelector('input');
+    if(firstInp) firstInp.focus();
+  }
+
+  function closeModal(){
+    edModal.hidden = true;
+    modalSaveCallback = null;
+  }
+
+  edModalCancel.addEventListener('click', closeModal);
+  edModal.addEventListener('click', function(e){
+    if(e.target === edModal) closeModal();
+  });
+  edModalSave.addEventListener('click', function(){
+    if(modalSaveCallback){
+      var values = {};
+      edModalBody.querySelectorAll('input').forEach(function(inp){
+        values[inp.dataset.key] = inp.value;
+      });
+      modalSaveCallback(values);
+      saveState();
+    }
+    closeModal();
+  });
+
+  // Delegação de ações nos botões contextuais (+ Adicionar, Remover, Editar tags, Editar link)
+  document.addEventListener('click', function(e){
+    if(!document.body.classList.contains('is-editing')) return;
+
+    // Editar nome/tooltip de um ícone da grade Bento
+    var bentoItem = e.target.closest('.bento-item');
+    if(bentoItem){
+      e.preventDefault();
+      e.stopPropagation();
+      openModal(
+        'Editar tecnologia da grade',
+        'Altere o nome exibido ao passar o mouse sobre este ícone.',
+        [{ key: 'name', label: 'Nome da tecnologia', value: bentoItem.getAttribute('data-name') || '', placeholder: 'Ex: React, Docker, SQL...' }],
+        function(vals){
+          var newName = vals.name.trim();
+          if(newName){
+            bentoItem.setAttribute('data-name', newName);
+            bentoItem.setAttribute('title', newName);
+            showToast('Tecnologia atualizada!');
+          }
+        }
+      );
+      return;
+    }
+
+    // Remover item
+    var remBtn = e.target.closest('[data-remove]');
+    if(remBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      var target = remBtn.closest(remBtn.getAttribute('data-remove'));
+      if(target){
+        target.remove();
+        saveState();
+        showToast('Item removido.');
+      }
+      return;
+    }
+
+    // Editar tags
+    var tagBtn = e.target.closest('[data-edit-tags]');
+    if(tagBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      var container = tagBtn.closest('div').parentElement;
+      var tagsBox = container.querySelector('.tags');
+      var currentTags = Array.from(tagsBox.querySelectorAll('span')).map(function(s){ return s.textContent.trim(); }).join(', ');
+      openModal(
+        'Editar tecnologias / tags',
+        'Separe cada tag por vírgula.',
+        [{ key: 'tags', label: 'Tags', value: currentTags, placeholder: 'Ex: React, TypeScript, Node.js' }],
+        function(vals){
+          var list = vals.tags.split(',').map(function(t){ return t.trim(); }).filter(Boolean);
+          tagsBox.innerHTML = list.map(function(t){ return '<span>' + t.replace(/</g,'&lt;') + '</span>'; }).join('');
+          showToast('Tags atualizadas!');
+        }
+      );
+      return;
+    }
+
+    // Editar link de projeto (modo dev)
+    var linkBtn = e.target.closest('[data-edit-link]');
+    if(linkBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      var proj = linkBtn.closest('.proj');
+      var a = proj.querySelector('a.go');
+      openModal(
+        'Link do projeto',
+        'Informe a URL de destino (GitHub, deploy ou demonstração).',
+        [
+          { key: 'url', label: 'URL do projeto', value: a.getAttribute('href'), placeholder: 'https://...' },
+          { key: 'label', label: 'Texto do link', value: a.textContent.trim(), placeholder: 'Ver projeto' }
+        ],
+        function(vals){
+          a.setAttribute('href', vals.url || '#');
+          if(vals.label) a.textContent = vals.label;
+          if(vals.url && vals.url !== '#'){
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener');
+          }
+          showToast('Link do projeto atualizado!');
+        }
+      );
+      return;
+    }
+
+    // Editar link de vídeo (modo edit)
+    var vLinkBtn = e.target.closest('[data-edit-vcard-link]');
+    if(vLinkBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      var card = vLinkBtn.closest('.vcard');
+      openModal(
+        'Link do vídeo',
+        'Informe a URL do vídeo no YouTube, Instagram ou Drive.',
+        [{ key: 'url', label: 'URL do vídeo', value: card.getAttribute('href'), placeholder: 'https://youtube.com/...' }],
+        function(vals){
+          card.setAttribute('href', vals.url || '#');
+          showToast('Link do vídeo atualizado!');
+        }
+      );
+      return;
+    }
+
+    // Alternar status de estudo
+    var stBtn = e.target.closest('[data-toggle-status]');
+    if(stBtn){
+      e.preventDefault();
+      var li = stBtn.closest('li');
+      var badge = li.querySelector('.st');
+      var isNow = badge.classList.toggle('now');
+      badge.textContent = isNow ? 'Estudando' : 'Próxima';
+      saveState();
+      return;
+    }
+
+    // Adicionar habilidade em uma coluna
+    var addSkillBtn = e.target.closest('[data-add-skill]');
+    if(addSkillBtn){
+      e.preventDefault();
+      var ul = addSkillBtn.parentElement.querySelector('ul');
+      var li = document.createElement('li');
+      li.textContent = 'Nova ferramenta';
+      li.setAttribute('contenteditable', 'true');
+      ul.appendChild(li);
+      li.focus();
+      saveState();
+      return;
+    }
+
+    // Adicionar novos blocos principais
+    var addBtn = e.target.closest('[data-add]');
+    if(addBtn){
+      e.preventDefault();
+      var targetId = addBtn.getAttribute('data-add');
+      var box = document.getElementById(targetId);
+      if(!box) return;
+
+      if(targetId === 'dev-tm' || targetId === 'edit-tm'){
+        var li = document.createElement('li');
+        li.innerHTML = '<time>Ano</time><h3>Novo título</h3><p>Descreva essa experiência ou formação.</p><div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini del" data-remove="li">Remover</button></div>';
+        box.appendChild(li);
+      } else if(targetId === 'dev-projs'){
+        var art = document.createElement('article');
+        art.className = 'proj';
+        art.innerHTML = '<div><h3>Novo projeto</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini" data-edit-tags>Editar tags</button><button type="button" class="ed-mini" data-edit-link>Editar link</button><button type="button" class="ed-mini del" data-remove="article">Remover</button></div></div><p>Descreva o que esse projeto resolve e quais tecnologias você utilizou.</p><a class="go" href="#">Ver projeto</a>';
+        box.appendChild(art);
+      } else if(targetId === 'dev-study'){
+        var sli = document.createElement('li');
+        sli.innerHTML = '<div><h3>Nova tecnologia</h3><p>O que você está aprendendo ou praticando agora.</p><div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini" data-toggle-status>Alternar status</button><button type="button" class="ed-mini del" data-remove="li">Remover</button></div></div><span class="st now">Estudando</span>';
+        box.appendChild(sli);
+      } else if(targetId === 'edit-vgrid'){
+        var card = document.createElement('a');
+        card.className = 'vcard';
+        card.href = 'https://www.youtube.com/@luizbritx';
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.innerHTML = '<div class="thumb"><span class="fmt">YouTube</span></div><div class="vbody"><h3>Novo vídeo</h3><p>Descreva o estilo de corte, ritmo e resultado deste vídeo.</p><div class="tags"><span>Corte</span><span>Áudio</span></div><div class="ed-ctrl" data-editor-ui><button type="button" class="ed-mini" data-edit-tags>Tags</button><button type="button" class="ed-mini" data-edit-vcard-link>Link</button><button type="button" class="ed-mini del" data-remove=".vcard">Remover</button></div></div>';
+        box.appendChild(card);
+      }
+
+      applyEditableAttributes(true);
+      saveState();
+      showToast('Novo bloco adicionado!');
+    }
+  });
+
+  // Gerar HTML final limpo (sem a UI do editor, pronto para publicar)
+  function buildCleanHTML(){
+    var clone = document.documentElement.cloneNode(true);
+    clone.setAttribute('data-mode', 'dev');
+
+    // Remove body.is-editing e atributos de edição
+    var bodyClone = clone.querySelector('body');
+    bodyClone.classList.remove('is-editing');
+
+    // Remove todos os elementos exclusivos do editor
+    clone.querySelectorAll('[data-editor-ui]').forEach(function(el){
+      el.remove();
+    });
+
+    // Limpa atributos contenteditable e estilos inline temporários
+    clone.querySelectorAll('[contenteditable]').forEach(function(el){
+      el.removeAttribute('contenteditable');
+    });
+    clone.querySelectorAll('h1').forEach(function(h){
+      h.style.minHeight = '';
+      var cur = h.querySelector('.tcur');
+      if(cur) cur.remove();
+    });
+    clone.querySelectorAll('section').forEach(function(s){
+      s.classList.remove('rv', 'on');
+    });
+
+    // Garante que a view dev esteja visível e edit oculta no carregamento inicial
+    var mDev = clone.querySelector('main[data-view="dev"]');
+    var mEdit = clone.querySelector('main[data-view="edit"]');
+    if(mDev) mDev.hidden = false;
+    if(mEdit) mEdit.hidden = true;
+
+    // Restaura o botão flutuante original "Ver efeitos" limpo
+    var wrap = clone.querySelector('.wrap');
+    if(wrap){
+      var fxOriginal = document.createElement('div');
+      fxOriginal.className = 'fx';
+      fxOriginal.innerHTML = '<button type="button" class="fxb" id="fxb" aria-expanded="false" aria-controls="fxp">Ver efeitos</button><div class="fxp" id="fxp" hidden><p>Toque para ver cada efeito funcionando.</p><button type="button" data-d="title">Título digitando</button><button type="button" data-d="mode">Troca de modo</button><button type="button" data-d="glow">Brilho do mouse</button><button type="button" data-d="photo">Foto em 3D</button><button type="button" data-d="scroll">Seções e barra de progresso</button></div>';
+      bodyClone.insertBefore(fxOriginal, wrap);
+    }
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  edDownloadBtn.addEventListener('click', function(){
+    var htmlStr = buildCleanHTML();
+    var blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast('Arquivo index.html baixado!');
+  });
+
+  edCopyHtmlBtn.addEventListener('click', function(){
+    var htmlStr = buildCleanHTML();
+    var ta = document.createElement('textarea');
+    ta.value = htmlStr;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('Código HTML copiado para a área de transferência!');
+    }catch(e){
+      showToast('Não foi possível copiar automaticamente.');
+    }
+    document.body.removeChild(ta);
+  });
+
+  edResetBtn.addEventListener('click', function(){
+    openModal(
+      'Restaurar portfólio original?',
+      'Isso apagará todas as alterações salvas no navegador e recarregará a página original.',
+      [],
+      function(){
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    );
+    edModalSave.textContent = 'Sim, restaurar';
+  });
+
+  // Carrega alterações salvas ao abrir a página
+  loadSavedState();
+})();
+</script>
+</body>
+</html>
