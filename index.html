@@ -48,7 +48,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:max(20
 .id{display:flex;align-items:center;gap:20px;margin-bottom:28px}
 .photo{width:132px;height:132px;border-radius:28px;background:var(--surface);display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;flex:none;border:0;overflow:visible;position:relative;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
 .photo img{width:100%;height:100%;object-fit:cover;display:none;border-radius:inherit}
-.photo.has-img img{display:block}.photo.has-img span{display:none}
+.photo.has-img img{display:block}.photo.has-img span{display:none}.photo::before{display:none}
 .photo::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--ang),transparent 0 55%,var(--accent) 78%,var(--warm) 90%,transparent);animation:spin 4s linear infinite}
 @keyframes spin{to{--ang:360deg}}
 .id b{display:block;font-size:1.25rem}
@@ -510,7 +510,7 @@ body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
     <header class="hero" data-s-id="top">
       <div class="in">
         <div class="id">
-          <div class="photo has-img" title="Clique para trocar a foto no modo editor"><img id="profile-photo" alt="Foto de perfil de Luiz Brito" src="foto.webp"><!-- orbit foto removida --><span>Sua foto aqui</span></div>
+          <div class="photo has-img" title="Clique para trocar a foto no modo editor"><img id="profile-photo" alt="Foto de perfil de Luiz Brito" src="foto.png"><!-- orbit foto removida --><span>Sua foto aqui</span></div>
           <div><b>Luiz Brito</b><small>Estudante de Engenharia de Software</small><span class="badge"><i></i>Disponível para estágio</span></div>
         </div>
         <h1>Engenheiro de Software<br><span style="display:block;font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.2">aprendendo a transformar ideias em software.</span></h1>
