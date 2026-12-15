@@ -60,9 +60,9 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:max(20
 .hero h1 span{color:var(--muted);font-weight:400}
 .hero h1,.proj h3,.facts span{overflow-wrap:anywhere}
 .lead{font-size:1.2rem;color:var(--muted);margin-bottom:32px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:border-color .2s,filter .2s}
-.btn.main{background:var(--accent);color:#12111f;border-color:var(--accent)}
+.cta .btn{font-size:clamp(.74rem,2.4vw,.95rem);padding:12px clamp(12px,2.6vw,20px);white-space:nowrap}.btn.lnk::after{content:"↗";margin-left:-4px}.btn.main{background:var(--accent);color:#12111f;border-color:var(--accent)}
 .btn.main:hover{filter:brightness(1.12)}
 .btn:not(.main):hover{border-color:var(--accent)}
 
@@ -424,7 +424,7 @@ body.is-editing .ed-add:hover{background:rgba(140,155,255,.15)}
   .photo{width:96px;height:96px;border-radius:22px}
   .hero h1{font-size:clamp(2rem,9vw,2.6rem);letter-spacing:-.03em}
   .lead{font-size:1.05rem;margin-bottom:24px}
-  .cta .btn{flex:1 1 100%}
+  .cta{gap:8px}.cta .btn{flex:0 1 auto;font-size:clamp(.7rem,3.4vw,.85rem);padding:10px clamp(9px,2.4vw,14px)}
   .tl{padding:14px 12px 18px}
   section{padding:52px 0}
   h2{margin-bottom:26px}
